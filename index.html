@@ -22,15 +22,18 @@ aside{width:min(410px,98vw);border-top:2px solid #e6be73;background:#101528;box-
 #screen{width:min(54svh,54vw);box-shadow:0 0 0 1px #7b85a877,0 16px 48px #010311}
 #meta{padding-bottom:5px}#msg{background:#1e2941;padding:9px 10px;border-left:2px solid #f7d18b;margin-block:10px}
 #keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#keys button{padding:9px 4px}#voicebox{display:flex;gap:6px;margin:10px 0}
-#loadout article{padding:7px 0;border-bottom:1px solid #324063;font-size:12px}
+.skill-call{display:flex;align-items:center;gap:3px;margin:0;letter-spacing:0;white-space:nowrap}.skill-call input{width:14px;flex:none}#gift-sender{width:90px}#keys button{padding:9px 4px}#voicebox{display:flex;gap:6px;margin:10px 0}
+#gallery .roster-tip{display:block;font-size:12px;color:#c5d3eb;margin:6px 0}#loadout article{padding:7px 0;border-bottom:1px solid #324063;font-size:12px}
 #loadout article div{margin-top:4px}details summary,button,select{min-height:32px}
 @media(max-width:760px){main{width:100vw}#screen{width:min(94vw,39svh)}aside{width:min(100vw,510px);margin:12px auto;box-shadow:none}#msg{display:block}}
 .clean main{width:100vw}.clean #screen{width:min(100vw,56.25svh)}
+.audio-level{display:flex;align-items:center;gap:8px;margin:5px 0;letter-spacing:0}#audio-result{color:#ffdaa6;font-size:12px}
+.lobby-card{align-items:center;background:#101b35;padding:8px;border:1px solid #303e65;border-radius:8px}.lobby-card div{flex:3;display:grid;gap:2px}.lobby-card span{color:#b3cde9}.lobby-list{padding:0;margin:6px 0;list-style:none}.lobby-list li{display:grid;grid-template-columns:1fr auto;gap:5px;padding:5px 4px;border-bottom:1px solid #273754;font-size:12px}.lobby-list span{color:#9fc5e8}.lobby-pages{align-items:center;justify-content:flex-end}.lobby-pages button{flex:0 0 28px}.lobby-pages span{padding-inline:6px}#lobby-panel h3{margin:9px 0 2px;font-size:13px;color:#ffe3a4}
+#replay-progress{width:100%;padding-inline:0}#replay-status,#replay-time{font-size:12px;color:#a5d7fa;min-height:16px}.replay-options label,.replay-import{display:block;margin:3px 5px;color:#cbdaf2;letter-spacing:normal;font:12px Arial}.replay-import{flex:1}.replay-import input{padding:3px;width:100%;display:block}
 </style>
 <main><div id=screen><canvas id=scene></canvas><canvas id=hud width=810 height=1440></canvas><button id=cmd>VÀO TRẬN　↵</button></div>
 <aside><small>V O L T　 /　 ASCENSION   •   ĐỘC CÔ CẦU BẠI</small><h1>Lôi đài liên giới</h1>
-<div id=meta></div><section><button id=go>1 vs AI</button><button id=practice>Thử combo</button><button id=aut>Giữ đài</button><button id=pause>Dừng</button></section>
+<div id=meta></div><section><button id=go>1 vs AI</button><button id=practice>Xem AI đấu</button><button id=aut>Giữ đài</button><button id=pause>Dừng</button></section>
 <div id=manual><label>ĐIỀU KHIỂN KIẾM SĨ BÊN TRÁI</label>
 <section><button data-k=a>◀ Lùi · A</button><button data-k=d>Áp sát · D</button><button data-k=s>Giữ đỡ · S</button></section>
 <section id=keys><button data-k=j>Liên trảm<span>J</span></button><button data-k=k>Hất tung<span>K</span></button><button data-k=l>Lướt chém<span>L</span></button><button data-k=u>Tuyệt kỹ<span>U</span></button><button data-k=i>Chiêu bổ sung<span>I</span></button></section>
@@ -38,23 +41,45 @@ aside{width:min(410px,98vw);border-top:2px solid #e6be73;background:#101528;box-
 
 <div id=status>Phòng cục bộ • Chưa kết nối TikTok</div>
 <div id=simulate>
-<form><input id=nick placeholder="Tên chiến binh" maxlength=18 required><select id=el><option value="">Ngẫu nhiên</option><option value=1>Hỏa</option><option value=2>Băng</option><option value=3>Lôi</option><option value=4>Phong</option><option value=5>Ảnh</option><option value=6>Quang</option></select><button id=join>JOIN</button></form>
+<form><input id=nick placeholder="Tên chiến binh" maxlength=18 required><select id=el><option value="">Ngẫu nhiên</option><option value=1>Hỏa</option><option value=2>Băng</option><option value=3>Lôi</option><option value=4>Phong</option><option value=5>Ảnh</option><option value=6>Quang</option><option value=7>Tử Vi · Pháp sư</option><option value=8>Lam Ưng · Xạ thủ</option></select><button id=join>JOIN</button></form>
 <section><button id=fill>+50 người</button><button id=tour>Đổi cõi</button><button id=fast>Chạy 5×</button></section>
-<section><button id=g0>Quà trái</button><button id=hearts>+100 tim</button><button id=g1>Quà phải</button></section>
+<section><input id=gift-sender maxlength=18 placeholder="Tên người tặng thử" aria-label="Tên người tặng thử"><button id=g0>Quà trái</button><button id=hearts>+100 tim</button><button id=g1>Quà phải</button></section>
 <details><summary>Thử bình luận</summary><button id=clear>Mở phòng thử mới</button><form id=comment><input id=sender placeholder="Tên" required><input id=chat placeholder="join 3 / 1 / out" required><button>Gửi</button></form></details>
 </div>
-<div id=voicebox><select id=voice aria-label="Giọng đọc"><option value=0>Giọng rõ</option><option value=1 selected>Giọng trầm</option><option value=2>Giọng điện tử</option><option value=off>Tắt lời dẫn</option></select><button id=listen>Nghe thử</button></div>
+<details open id=lobby-panel><summary>Sảnh ghi danh và vinh danh</summary>
+<section class=lobby-card><div><b id=lobby-match></b><span id=lobby-time></span></div><button id=lobby-open>Mở sảnh</button></section>
+<ol id=lobby-line class=lobby-list aria-label="Danh sách ghi danh"></ol>
+<section class=lobby-pages><button id=queue-prev aria-label="Trang trước">‹</button><span id=queue-page></span><button id=queue-next aria-label="Trang sau">›</button></section>
+<details id=audience-panel><summary>Khán giả đã tương tác</summary><div id=audience-count></div><ul id=audience-line class=lobby-list></ul></details>
+<details><summary>Vinh danh mùa này</summary><h3>Chuỗi thắng</h3><ol id=lobby-champs class=lobby-list></ol><h3>Tiếp sức</h3><ol id=lobby-patrons class=lobby-list></ol></details>
+</details>
+<details id=replay-panel><summary>Phát lại và so sánh</summary>
+<section><select id=replay-source aria-label="Nguồn phát lại"><option value=sample>Pha mẫu</option><option value=last>Trận vừa xong</option><option value=import>Bản đã nạp</option></select><select id=replay-kind aria-label="Pha đánh"><option value=hit>Đánh thường trúng giáp</option><option value=parry>Phản đòn</option><option value=ultimate>Tuyệt kỹ</option></select></section>
+<section><select id=replay-marker aria-label="Chọn lần xuất hiện của pha"></select><button id=replay-benchmark>Chạy AI mẫu</button></section>
+<section><button id=replay-go>Phát pha</button><button id=replay-full>Phát cả trận</button><button id=replay-close>Thoát</button></section>
+<section><button id=replay-pause>Phát</button><select id=replay-speed aria-label="Tốc độ phát lại"><option value=1>1×</option><option value=.5>0,5×</option><option value=.25>0,25×</option></select><select id=replay-camera aria-label="Góc máy"><option value=follow>Theo trận</option><option value=fixed>Cố định</option></select></section>
+<input id=replay-progress type=range min=0 max=1 step=.01 value=0 disabled aria-label="Tua pha đánh"><div id=replay-time></div>
+<section class=replay-options><label><input id=replay-sound type=checkbox checked> Âm chiêu</label><label><input id=replay-voice type=checkbox> Xướng tên</label></section>
+<section><button id=replay-export>Lưu JSON</button><label class=replay-import>Nạp bản đã lưu <input id=replay-import type=file accept=".json,application/json"></label></section>
+<div id=replay-status role=status></div>
+</details>
+<div id=voicebox><select id=voice aria-label="Giọng đọc"><option value=0>Giọng rõ</option><option value=1 selected>Giọng trầm</option><option value=2>Giọng điện tử</option><option value=off>Tắt lời dẫn</option></select><button id=listen>Nghe thử</button><label class="skill-call"><input type=checkbox id=call-skills checked> Xướng chiêu</label></div>
 <details id=gallery><summary>Đấu tập · Chọn chiến binh và cõi</summary>
-<section><select id=fighter aria-label="Chiến binh bên trái"><option value=0>Xích Linh · Hỏa</option><option value=1>Băng Lam · Băng</option><option value=2 selected>Thiên Vũ · Lôi</option><option value=3>Thanh Vũ · Phong</option><option value=4>Dạ Hành · Ảnh</option><option value=5>Bạch Dương · Quang</option></select><select id=rival aria-label="Chiến binh bên phải"><option value=0>Xích Linh · Hỏa</option><option value=1 selected>Băng Lam · Băng</option><option value=2>Thiên Vũ · Lôi</option><option value=3>Thanh Vũ · Phong</option><option value=4>Dạ Hành · Ảnh</option><option value=5>Bạch Dương · Quang</option></select></section>
+<section><select id=fighter aria-label="Chiến binh bên trái"><option value=0>Xích Linh · Hỏa</option><option value=1>Băng Lam · Băng</option><option value=2 selected>Thiên Vũ · Lôi</option><option value=3>Thanh Vũ · Phong</option><option value=4>Dạ Hành · Ảnh</option><option value=5>Bạch Dương · Quang</option><option value=6>Tử Vi · Pháp sư</option><option value=7>Lam Ưng · Xạ thủ</option></select><select id=rival aria-label="Chiến binh bên phải"><option value=0>Xích Linh · Hỏa</option><option value=1 selected>Băng Lam · Băng</option><option value=2>Thiên Vũ · Lôi</option><option value=3>Thanh Vũ · Phong</option><option value=4>Dạ Hành · Ảnh</option><option value=5>Bạch Dương · Quang</option><option value=6>Tử Vi · Pháp sư</option><option value=7>Lam Ưng · Xạ thủ</option></select></section>
 <section><select id=stage aria-label="Thế giới"><option value=0>Vũ Thành</option><option value=1>Nguyệt Cung</option><option value=2>Hư Không</option><option value=3>Nhật Thực</option></select><button id=loadmatch>Vào đấu tập</button></section>
-<div id=loadout></div></details>
+<p class="roster-tip">Xem AI đấu để thử đủ 12 chiêu của mỗi hệ.</p><div id=loadout></div></details>
+<details id=audio-lab><summary>Nghe thử âm chiến đấu</summary>
+<section><select id=audio-hero aria-label="Chiến binh"></select><select id=audio-skill aria-label="Kỹ năng"></select></section>
+<section><select id=audio-outcome aria-label="Kết quả đòn"><option value=hit>Trúng đòn</option><option value=block>Đỡ đòn</option><option value=parry>Phản đòn</option><option value=ward>Chạm khiên phép</option><option value=miss>Hụt</option><option value=evade>Né được</option></select><button id=audio-audition>Nghe hiệu ứng</button></section>
+<label class=audio-level>Âm hiệu ứng <input id=audio-sfx type=range min=0 max=100 value=92 aria-label="Âm lượng hiệu ứng"></label><div id=audio-result role=status></div>
+</details>
 <div id=waiting></div>
-<section><button id=cam>Cận cảnh</button><button id=sound>Âm bật</button><button id=speed>1×</button><button id=clean>OBS</button></section>
+<section><button id=cam>Camera theo trận</button><button id=sound>Âm bật</button><button id=speed>1×</button><button id=clean>OBS</button></section>
 <details open><summary>Luật giữ đài</summary>
-JOIN để xếp hàng, OUT để rời. Hai người đầu tự đấu. Người thắng ở lại. Người thua có thể JOIN lại. Gõ JOIN 1–6 để chọn Hỏa, Băng, Lôi, Phong, Ảnh hoặc Quang.<br>
+JOIN để xếp hàng, OUT để rời. Khi đủ hai người, sảnh gọi tên và đếm 12 giây trước khi lên đài. Có thể bình luận READY để báo đã có mặt. Người thắng ở lại. Người thua có thể JOIN lại. Gõ JOIN 1–8 để chọn Hỏa, Băng, Lôi, Phong, Ảnh, Quang, Tinh hoặc Vũ.<br>
 1 Công · 2 Thủ · 3 Tụ. Lệnh mới nhất áp dụng tại mốc 15 giây tiếp theo. Trước khai trận có thể chọn ngay.<br>
 Gõ trái hoặc phải trước khi tặng. Mặc định quà cho chính mình nếu đang đấu, còn lại cho bên phải. Tối đa +15% công, bên yếu nhận tối đa 8% giảm sát thương. Quà không đổi thứ tự.<br>
-Mỗi hệ có năm chiêu. Đấu tập dùng J, K, L, U, I. Tuyệt kỹ cần 60 MP. Đổi cõi tự động sau 6 trận. Nhấp đúp vào sân để thoát OBS.</details>
-<details><summary>Kỷ lục giữ đài</summary><div id=board></div></details>
+AI dùng 12 chiêu mỗi hệ. Đấu tập thủ công dùng J, K, L, U, I. Tuyệt kỹ cần 60 MP. Đổi cõi tự động sau 6 trận. Nhấp đúp vào sân để thoát OBS.</details>
+<div id=board hidden></div>
 <details><summary>Nhật ký</summary><div id=feed></div></details>
 </aside></main><script src="three.js"></script><script src="bundle.js"></script></html>

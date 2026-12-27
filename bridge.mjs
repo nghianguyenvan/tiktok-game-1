@@ -7,7 +7,7 @@ import {TikTokLiveConnection,WebcastEvent,ControlEvent} from 'tiktok-live-connec
 const handle=process.argv[2]?.replace(/^@/,'')
 if(!handle||!/^([a-zA-Z0-9._]+|--test)$/.test(handle))throw Error('node bridge.mjs @tenkenh')
 const files=['index.html','bundle.js','three.js','temple.png','neon.png','sun.png','moon.png','sky.png','spirit.png','extra.png']
-for(let i=0;i<6;i++)files.push('hero'+i+'.webp');
+for(let i=0;i<8;i++)files.push('hero'+i+'.webp');
 for(let i=0;i<3;i++)for(let clip of ['intro','wait','orders','support','enter','fight','win','realm','ultimate'])files.push('voice/'+i+'-'+clip+'.mp3')
 const clients=new Set();
 const voiceCache=new Map(),speeches=[];
@@ -46,7 +46,7 @@ function relay(type,d){
  if(!uid)return
  if(type==='gift'&&Number(d.giftDetails?.giftType??d.giftType??d.gift?.type)===1&&!Number(d.repeatEnd))return
  const mid=d.common?.msgId||d.msgId
- publish({type,userId:String(uid),name:u.nickname||u.uniqueId,comment:d.comment,eventId:mid?String(mid):undefined,count:Number(type==='like'?d.likeCount??d.count:d.repeatCount)||1})
+ publish({type,userId:String(uid),name:u.nickname||u.uniqueId,comment:d.comment,giftName:d.giftDetails?.giftName||d.gift?.name||d.giftName,eventId:mid?String(mid):undefined,count:Number(type==='like'?d.likeCount??d.count:d.repeatCount)||1})
 }
 http.createServer(async(req,res)=>{
  if(req.headers.host!=='127.0.0.1:8787'||req.method!=='GET'){res.writeHead(403);return res.end()}
@@ -63,7 +63,7 @@ http.createServer(async(req,res)=>{
  if(handle==='--test')setTimeout(()=>{for(let i=1;i<=6;i++)relay('chat',{user:{userId:i,nickname:'Test '+i},comment:'join '+i,msgId:i})},500)
  return
  }
- if(!files.includes(path)){res.writeHead(404);return res.end()}
+ if(!files.includes(path)&&!/^voice\/(?:skill-\d{3}|gift-thanks)\.mp3$/.test(path)&&!/^sfx\/[a-z-]+\.mp3$/.test(path)){res.writeHead(404);return res.end()}
  try{let data=await readFile(new URL(path,import.meta.url));res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':path.endsWith('.png')?'image/png':path.endsWith('.webp')?'image/webp':path.endsWith('.mp3')?'audio/mpeg':'text/html; charset=utf-8');res.end(data)}
  catch{res.writeHead(500);res.end()}
 }).listen(8787,'127.0.0.1',()=>console.log('http://127.0.0.1:8787/?live=1'))
@@ -79,6 +79,7 @@ else{
  source.on(ControlEvent.ERROR,e=>console.error(e.message))
  source.on(ControlEvent.DISCONNECTED,reconnect)
  source.on(WebcastEvent.CHAT,e=>relay('chat',e))
+ source.on(WebcastEvent.MEMBER,e=>relay('member',e))
  source.on(WebcastEvent.GIFT,e=>relay('gift',e))
  source.on(WebcastEvent.LIKE,e=>relay('like',e))
  connect()
