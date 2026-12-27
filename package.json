@@ -1,0 +1,17 @@
+{
+  "name": "volt-ascension",
+  "version": "1.0.0",
+  "description": "",
+  "main": "bridge.mjs",
+  "scripts": {
+    "start": "node bridge.mjs",
+    "test": "node --check bundle.js && node --check bridge.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "tiktok-live-connector": "^2.6.0"
+  },
+  "private": true
+}

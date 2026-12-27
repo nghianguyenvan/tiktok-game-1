@@ -1,0 +1,60 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Độc Cô Cầu Bại • Ascension</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 25% 42%,#172349,#060716 65%);font:14px Arial;color:#f4f5ff;min-height:100svh;display:grid;place-items:center}main{display:flex;align-items:center;gap:30px;padding:12px}#screen{position:relative;aspect-ratio:9/16;width:min(54svh,52vw);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #5d6a9455,0 20px 75px #0008}canvas{position:absolute;width:100%;height:100%;inset:0}aside{width:336px}h1{font:italic 1000 31px Arial;letter-spacing:-1px;margin:8px 0 19px}small,label{display:block;font:bold 11px Arial;letter-spacing:1.6px;color:#85e8ff}label{margin:18px 0 8px;color:#abbada}section,form{display:flex;gap:5px;margin:6px 0}button,input,select{font:bold 13px Arial;border:1px solid #ffffff28;border-radius:8px;background:#171c32;color:white;padding:12px 6px;flex:1;min-width:0}input{flex:2}button{cursor:pointer}button:hover,button.on{background:#263f5c;border-color:#5bdeff}#ult{background:linear-gradient(115deg,#782ae9,#ce2987)}#go,form button{background:#ffe371;color:#171022}p{font-size:13px;line-height:1.5;color:#afbddc}#msg{min-height:36px;color:#8ffaff}#speed{flex:.45}
+@media(max-width:760px){main{display:block;padding:0}#screen{width:min(100vw,36svh);margin:auto}aside{width:min(98vw,440px);padding:6px}h1,small,label,p:not(#msg){display:none}button,input,select{padding:8px 4px;font-size:12px}#msg{margin:0;min-height:16px}}
+button{touch-action:none;user-select:none;-webkit-user-select:none}button:active,button.down{background:#75522b;color:white;border-color:#ffcc51}body{background:radial-gradient(ellipse at 33% 44%,#1e2552,#050612 69%)}#go{flex:2}#go:hover{background:white}aside{width:min(363px,96vw)}h1{font-size:32px}#keys button{position:relative;overflow:hidden;padding:18px 2px;background:linear-gradient(to right,#173852 var(--r),#131827 var(--r))}#keys button.down{border-color:#ffcf67}#keys{gap:6px}#keys button:disabled{color:#9dacca}#keys span{display:block;font-size:10px;color:#f4ce75;margin-top:7px}#msg{color:#ffdd99}#screen{touch-action:manipulation}#cmd{position:absolute;bottom:2%;left:4%;width:92%;background:#ffce51;color:#101022;border:0;box-shadow:0 0 18px #ffbe3236}
+@media(max-width:760px){#keys button{padding:8px 0}#keys span{font-size:9px;margin-top:3px}aside{width:98vw}#msg{font-size:11px}section{margin:4px 0}form{margin:4px 0}#screen{width:min(100vw,38svh)}}
+
+aside{width:min(405px,98vw);max-height:96svh;overflow:auto;padding:12px;scrollbar-width:thin}
+#meta,#status{color:#87e8ff;font-size:12px}h1{font-size:28px;margin-bottom:8px}
+#go{flex:1;background:#1b2340;color:#fff}#aut,#join{background:#ffd364;color:#141525}
+#nick,#sender,#chat{width:0}#waiting,#feed,#board{white-space:pre-line;font:13px/1.6 Arial;color:#b2c7f1;overflow-wrap:anywhere}
+#waiting{max-height:46px;overflow:auto}#msg{margin:6px 0;min-height:20px}
+details{border-top:1px solid #253353;padding:10px 0;font:13px/1.6 Arial;color:#bbcef6}
+summary{cursor:pointer;color:#f1f4ff;font-weight:bold}
+button,input,select{padding:10px 5px;font-size:12px}
+.clean aside{display:none}.clean main{padding:0}.clean #screen{width:min(100vw,56.25svh);border-radius:0}
+@media(max-width:760px){aside{max-height:none;padding:5px 10px;margin:auto}#screen{width:min(100vw,33svh)}button,input,select{padding:8px 3px}#status{display:block}}
+
+body{background:radial-gradient(ellipse at 20% 5%,#192341,#090c1c 57%);color:#f3f5ff}
+main{width:min(1060px,98vw);gap:30px;justify-content:center}
+aside{width:min(410px,98vw);border-top:2px solid #e6be73;background:#101528;box-shadow:0 14px 44px #02051080;border-radius:10px}
+#screen{width:min(54svh,54vw);box-shadow:0 0 0 1px #7b85a877,0 16px 48px #010311}
+#meta{padding-bottom:5px}#msg{background:#1e2941;padding:9px 10px;border-left:2px solid #f7d18b;margin-block:10px}
+#keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#keys button{padding:9px 4px}#voicebox{display:flex;gap:6px;margin:10px 0}
+#loadout article{padding:7px 0;border-bottom:1px solid #324063;font-size:12px}
+#loadout article div{margin-top:4px}details summary,button,select{min-height:32px}
+@media(max-width:760px){main{width:100vw}#screen{width:min(94vw,39svh)}aside{width:min(100vw,510px);margin:12px auto;box-shadow:none}#msg{display:block}}
+.clean main{width:100vw}.clean #screen{width:min(100vw,56.25svh)}
+</style>
+<main><div id=screen><canvas id=scene></canvas><canvas id=hud width=810 height=1440></canvas><button id=cmd>VÀO TRẬN　↵</button></div>
+<aside><small>V O L T　 /　 ASCENSION   •   ĐỘC CÔ CẦU BẠI</small><h1>Lôi đài liên giới</h1>
+<div id=meta></div><section><button id=go>1 vs AI</button><button id=practice>Thử combo</button><button id=aut>Giữ đài</button><button id=pause>Dừng</button></section>
+<div id=manual><label>ĐIỀU KHIỂN KIẾM SĨ BÊN TRÁI</label>
+<section><button data-k=a>◀ Lùi · A</button><button data-k=d>Áp sát · D</button><button data-k=s>Giữ đỡ · S</button></section>
+<section id=keys><button data-k=j>Liên trảm<span>J</span></button><button data-k=k>Hất tung<span>K</span></button><button data-k=l>Lướt chém<span>L</span></button><button data-k=u>Tuyệt kỹ<span>U</span></button><button data-k=i>Chiêu bổ sung<span>I</span></button></section>
+</div><div id=livepanel hidden><label>LỆNH MỖI 15 GIÂY</label><section><select id=who><option value=0>Trái</option><option value=1>Phải</option></select><button onclick="liveCommand(+who.value,1)">1 Đánh</button><button onclick="liveCommand(+who.value,2)">2 Thủ</button><button onclick="liveCommand(+who.value,3)">3 Tụ lực</button></section></div><p id=msg role=status aria-live=polite>Áp sát rồi nhấn J. Dùng U khi đủ 60 năng lượng.</p>
+
+<div id=status>Phòng cục bộ • Chưa kết nối TikTok</div>
+<div id=simulate>
+<form><input id=nick placeholder="Tên chiến binh" maxlength=18 required><select id=el><option value="">Ngẫu nhiên</option><option value=1>Hỏa</option><option value=2>Băng</option><option value=3>Lôi</option><option value=4>Phong</option><option value=5>Ảnh</option><option value=6>Quang</option></select><button id=join>JOIN</button></form>
+<section><button id=fill>+50 người</button><button id=tour>Đổi cõi</button><button id=fast>Chạy 5×</button></section>
+<section><button id=g0>Quà trái</button><button id=hearts>+100 tim</button><button id=g1>Quà phải</button></section>
+<details><summary>Thử bình luận</summary><button id=clear>Mở phòng thử mới</button><form id=comment><input id=sender placeholder="Tên" required><input id=chat placeholder="join 3 / 1 / out" required><button>Gửi</button></form></details>
+</div>
+<div id=voicebox><select id=voice aria-label="Giọng đọc"><option value=0>Giọng rõ</option><option value=1 selected>Giọng trầm</option><option value=2>Giọng điện tử</option><option value=off>Tắt lời dẫn</option></select><button id=listen>Nghe thử</button></div>
+<details id=gallery><summary>Đấu tập · Chọn chiến binh và cõi</summary>
+<section><select id=fighter aria-label="Chiến binh bên trái"><option value=0>Xích Linh · Hỏa</option><option value=1>Băng Lam · Băng</option><option value=2 selected>Thiên Vũ · Lôi</option><option value=3>Thanh Vũ · Phong</option><option value=4>Dạ Hành · Ảnh</option><option value=5>Bạch Dương · Quang</option></select><select id=rival aria-label="Chiến binh bên phải"><option value=0>Xích Linh · Hỏa</option><option value=1 selected>Băng Lam · Băng</option><option value=2>Thiên Vũ · Lôi</option><option value=3>Thanh Vũ · Phong</option><option value=4>Dạ Hành · Ảnh</option><option value=5>Bạch Dương · Quang</option></select></section>
+<section><select id=stage aria-label="Thế giới"><option value=0>Vũ Thành</option><option value=1>Nguyệt Cung</option><option value=2>Hư Không</option><option value=3>Nhật Thực</option></select><button id=loadmatch>Vào đấu tập</button></section>
+<div id=loadout></div></details>
+<div id=waiting></div>
+<section><button id=cam>Cận cảnh</button><button id=sound>Âm bật</button><button id=speed>1×</button><button id=clean>OBS</button></section>
+<details open><summary>Luật giữ đài</summary>
+JOIN để xếp hàng, OUT để rời. Hai người đầu tự đấu. Người thắng ở lại. Người thua có thể JOIN lại. Gõ JOIN 1–6 để chọn Hỏa, Băng, Lôi, Phong, Ảnh hoặc Quang.<br>
+1 Công · 2 Thủ · 3 Tụ. Lệnh mới nhất áp dụng tại mốc 15 giây tiếp theo. Trước khai trận có thể chọn ngay.<br>
+Gõ trái hoặc phải trước khi tặng. Mặc định quà cho chính mình nếu đang đấu, còn lại cho bên phải. Tối đa +15% công, bên yếu nhận tối đa 8% giảm sát thương. Quà không đổi thứ tự.<br>
+Mỗi hệ có năm chiêu. Đấu tập dùng J, K, L, U, I. Tuyệt kỹ cần 60 MP. Đổi cõi tự động sau 6 trận. Nhấp đúp vào sân để thoát OBS.</details>
+<details><summary>Kỷ lục giữ đài</summary><div id=board></div></details>
+<details><summary>Nhật ký</summary><div id=feed></div></details>
+</aside></main><script src="three.js"></script><script src="bundle.js"></script></html>
